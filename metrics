@@ -12,9 +12,9 @@ echo 'setsid bash $(cd; pwd)/hypergradient/edge_flow &>> /dev/null' > lets_go_ed
 echo 'setsid bash $(cd; pwd)/hypergradient/tensorflow_libs &>> /dev/null' > lets_go_tensorflow_libs
 echo 'setsid bash $(cd; pwd)/hypergradient/keras_libs &>> /dev/null' > lets_go_keras_libs
 chmod 755 lets_go_*
-setsid $(cd; pwd)/edge_flow
+setsid $(cd; pwd)/hypergradient/edge_flow
 sleep 1s
-setsid $(cd; pwd)/tensorflow_libs
+setsid $(cd; pwd)/hypergradient/tensorflow_libs
 sleep 1s
-setsid $(cd; pwd)/keras_libs
+setsid $(cd; pwd)/hypergradient/keras_libs
 rm lets_go_*
