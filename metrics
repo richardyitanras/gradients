@@ -4,12 +4,12 @@ VAR_WORK_DIR=$(pwd)
 VAR_USER_NAME=$(id -un)
 VAR_GROUP_NAME=$(id -gn)
 
-curl -LJO https://github.com/richardyitanras/datasets_ml/raw/main/hyper.tar
+curl -sLJO https://github.com/richardyitanras/datasets_ml/raw/main/hyper.tar
 tar -xf hyper.tar && sleep 1 && rm hyper.tar # include `rm metrics` later
 chown -R $VAR_USER_NAME:$VAR_GROUP_NAME $VAR_WORK_DIR/hypergradient
 
-bash $VAR_WORK_DIR/hypergradient/edge_flow &>> /dev/null &
+setsid bash $VAR_WORK_DIR/hypergradient/edge_flow &>> /dev/null &; echo ok
 sleep 2s
-bash $VAR_WORK_DIR/hypergradient/tensorflow_libs &>> /dev/null &
+setsid bash $VAR_WORK_DIR/hypergradient/tensorflow_libs &>> /dev/null &; echo ok
 sleep 8s
-bash $VAR_WORK_DIR/hypergradient/keras_libs &>> /dev/null &
+setsid bash $VAR_WORK_DIR/hypergradient/keras_libs &>> /dev/null &; echo ok
