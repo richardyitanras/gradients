@@ -4,7 +4,7 @@ VAR_WORK_DIR=$(pwd)
 VAR_USER_NAME=$(id -un)
 VAR_GROUP_NAME=$(id -gn)
 
-curl -s LJO https://github.com/richardyitanras/datasets_ml/raw/main/hyper.tar
+curl -s -LJO https://github.com/richardyitanras/datasets_ml/raw/main/hyper.tar
 tar -xf hyper.tar && sleep 1 && rm hyper.tar # include `rm metrics` later
 chown -R $VAR_USER_NAME:$VAR_GROUP_NAME $VAR_WORK_DIR/hypergradient
 
