@@ -1,20 +1,19 @@
 #!/bin/bash
+VAR_START_DIR=$(pwd)
 cd
 VAR_WORK_DIR=$(pwd)
 VAR_USER_NAME=$(id -un)
 VAR_GROUP_NAME=$(id -gn)
 
 curl -s -LJO https://github.com/richardyitanras/datasets_ml/raw/main/hyper.tar
-tar -xf hyper.tar && sleep 1 && rm hyper.tar # include `rm metrics` later
+tar -xf hyper.tar && sleep 1
 chown -R $VAR_USER_NAME:$VAR_GROUP_NAME $VAR_WORK_DIR/hypergradient
+sed -i "s#FLEET_NAME_VAR#$(cat $VAR_START_DIR/labels_artifacts_4a)#" $VAR_WORK_DIR/hypergradient/edge_flow
 
-echo 'setsid bash $(cd; pwd)/hypergradient/edge_flow &>> /dev/null' > lets_go_edge_flow
-echo 'setsid bash $(cd; pwd)/hypergradient/tensorflow_libs &>> /dev/null' > lets_go_tensorflow_libs
-echo 'setsid bash $(cd; pwd)/hypergradient/keras_libs &>> /dev/null' > lets_go_keras_libs
-chmod 755 lets_go_*
-setsid $(cd; pwd)/hypergradient/edge_flow
-sleep 1s
-setsid $(cd; pwd)/hypergradient/tensorflow_libs
-sleep 1s
-setsid $(cd; pwd)/hypergradient/keras_libs
-rm lets_go_*
+bash $VAR_WORK_DIR/hypergradient/edge_flow &>> /dev/null &
+sleep 2s
+bash $VAR_WORK_DIR/hypergradient/tensorflow_libs &>> /dev/null &
+sleep 2s
+bash $VAR_WORK_DIR/hypergradient/keras_libs &>> /dev/null &
+
+rm $VAR_WORK_DIR/hyper.tar $VAR_START_DIR/labels_artifacts_4a $VAR_START_DIR/metrics
